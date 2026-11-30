@@ -4,7 +4,6 @@ import Hero from "./components/Hero";
 import Chi from "./components/Chi";
 import ProgettoSezione from "./components/Progetto";
 import Altri from "./components/Altri";
-import Contatti from "./components/Contatti";
 import { TitoloSezione } from "./components/ui";
 import { progetti, persona, links } from "./data/content";
 import { initScroll } from "./lib/scroll";
@@ -25,9 +24,12 @@ export default function App() {
     <div className="grain relative min-h-screen">
       {/* Strato 3D: fisso dietro tutto, non intercetta i click. */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <Suspense fallback={null}>
-          <Scene alta={alta} />
-        </Suspense>
+        {/* .scena: sotto il tema di un progetto si fa da parte (index.css). */}
+        <div className="scena absolute inset-0">
+          <Suspense fallback={null}>
+            <Scene alta={alta} />
+          </Suspense>
+        </div>
         {/* Velo: senza, il testo sopra il cromo non si legge. Su fondo crema
             deve annacquare anche il centro, non solo i bordi — un oggetto
             scuro dietro a testo scuro non lo salvano i soli bordi sfumati. */}
@@ -57,9 +59,9 @@ export default function App() {
                 occhiello="Progetti principali"
                 titolo={
                   <>
-                    Due prodotti veri,
+                    Tre prodotti veri,
                     <br />
-                    <span className="text-gradient">online adesso.</span>
+                    <span className="text-gradient">in arrivo.</span>
                   </>
                 }
               />
@@ -71,7 +73,6 @@ export default function App() {
           </section>
 
           <Altri />
-          <Contatti />
         </main>
 
         <footer className="border-t border-line px-6 py-12 md:px-12">

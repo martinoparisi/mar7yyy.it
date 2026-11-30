@@ -179,6 +179,159 @@ body {
   }
 }
 
+/* ------------------------ palco dei progetti ----------------------- */
+/* Il palco si blocca (sticky) solo se ci sta tutto nello schermo: è alto
+   circa 890px più il padding (misurato a 1280 di larghezza). Sotto questa
+   soglia restava tagliato in basso e fermo per tre schermate: sembrava che
+   lo scroll fosse finito. Lì scorre come una sezione normale, con tutti i
+   punti aperti. */
+.palco-hint {
+  display: none;
+}
+@media (min-width: 80rem) and (min-height: 64rem) {
+  .palco-wrap {
+    height: var(--palco-h);
+  }
+  .palco {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding-block: 5rem 3rem;
+  }
+  .palco-hint {
+    display: flex;
+  }
+}
+@media not ((min-width: 80rem) and (min-height: 64rem)) {
+  .punto {
+    opacity: 1 !important;
+    padding-block: 0.9rem !important;
+  }
+  .punto-testo {
+    grid-template-rows: 1fr !important;
+  }
+}
+
+/* -------------------- tema dei progetti principali -------------------- */
+/* ProgettoSezione mette data-tema sull'<html> finché il progetto sta al
+   centro dello schermo: la pagina prende i colori del progetto.
+   I caratteri invece non cambiano al cambio di tema: stanno fissi sulla
+   sezione, [data-progetto=<id>]. Cambiarli su tutta la pagina cambiava
+   l'altezza delle sezioni sopra, la pagina saltava, il centro usciva dalla
+   sezione e il tema andava e tornava in un ciclo.
+   Valori presi dai loro design system: rabar = tema EMBER NIGHT
+   (webapp/frontend/src/index.css), MART = tema dark con accento violet
+   (mart-astro/src/styles/tokens.css), NutriQuore = token chiari di
+   Tema.swift, gli stessi della landing. `viola` e `ciano` restano le due
+   chiavi d'accento: qui prendono i colori del progetto, già scelti per
+   reggere 4.5:1 come testo sul fondo (per questo MART usa il suo accent-ink).
+   @property rende i colori animabili: il cambio di tema sfuma invece di
+   scattare, anche dentro i gradienti che li usano. */
+@property --color-void { syntax: "<color>"; inherits: true; initial-value: #ffefda; }
+@property --color-abyss { syntax: "<color>"; inherits: true; initial-value: #f7e3c6; }
+@property --color-surface { syntax: "<color>"; inherits: true; initial-value: #fdf8fb; }
+@property --color-line { syntax: "<color>"; inherits: true; initial-value: #53466626; }
+@property --color-ink { syntax: "<color>"; inherits: true; initial-value: #1d1b1d; }
+@property --color-ink-dim { syntax: "<color>"; inherits: true; initial-value: #49454d; }
+@property --color-ink-faint { syntax: "<color>"; inherits: true; initial-value: #7a757d; }
+@property --color-viola { syntax: "<color>"; inherits: true; initial-value: #534666; }
+@property --color-ciano { syntax: "<color>"; inherits: true; initial-value: #934845; }
+
+html {
+  transition-property:
+    --color-void, --color-abyss, --color-surface, --color-line, --color-ink,
+    --color-ink-dim, --color-ink-faint, --color-viola, --color-ciano;
+  transition-duration: 0.7s;
+  transition-timing-function: ease;
+}
+
+.scena {
+  transition: opacity 0.7s ease;
+}
+/* La scena è cromo su crema: sul fondo di un altro marchio è una macchia. */
+html[data-tema] .scena {
+  opacity: 0.12;
+}
+
+html[data-tema="rabar"] {
+  color-scheme: dark;
+  --color-void: #1d1d1e;
+  --color-abyss: #0f1116;
+  --color-surface: #2d2d27;
+  --color-line: #ffffff1f;
+  --color-line-strong: #ffffff45;
+  --color-ink: #f5edd8;
+  --color-ink-dim: #c9c2b1;
+  --color-ink-faint: #9ca3af;
+  --color-viola: #ff4f30;
+  --color-viola-deep: #c23a22;
+  --color-ciano: #e07b1a;
+  --color-ciano-deep: #ff4f30;
+  --color-rosa: #ff7a5e;
+  --color-oro: #e07b1a;
+}
+
+html[data-tema="mart"] {
+  color-scheme: dark;
+  --color-void: #150e25;
+  --color-abyss: #100a1e;
+  --color-surface: #1e1435;
+  --color-line: #3b305c;
+  --color-line-strong: #463c58;
+  --color-ink: #ffffff;
+  --color-ink-dim: #b8b0c6;
+  --color-ink-faint: #8f8599;
+  --color-viola: #a996ff;
+  --color-viola-deep: #7c5cff;
+  --color-ciano: #4be9be;
+  --color-ciano-deep: #00e0a4;
+  --color-rosa: #ff95b2;
+  --color-oro: #ffc966;
+}
+
+html[data-tema="nutriquore"] {
+  --color-void: #fffbf6;
+  --color-abyss: #f3eadb;
+  --color-surface: #fffdf8;
+  --color-line: #d9c3a8;
+  --color-line-strong: #8f8474;
+  --color-ink: #2e2a24;
+  --color-ink-dim: #675e53;
+  --color-ink-faint: #7a6f62;
+  --color-viola: #5b6a4d;
+  --color-viola-deep: #4a573e;
+  --color-ciano: #a9503d;
+  --color-ciano-deep: #c76a58;
+  --color-rosa: #c76a58;
+  --color-oro: #d2b498;
+}
+
+/* font-family va ridichiarato: il body l'ha già risolto con i caratteri del sito. */
+[data-progetto] {
+  font-family: var(--font-sans);
+}
+[data-progetto="rabar"] {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+[data-progetto="rabar"] .display {
+  font-weight: 800;
+}
+[data-progetto="mart"] {
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+/* SF Rounded su Apple, Nunito altrove: come l'app e la landing. */
+[data-progetto="nutriquore"] {
+  --font-display: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+[data-progetto="nutriquore"] .display {
+  font-weight: 800;
+}
+
 /* --------------------- animazioni di ingresso --------------------- */
 /* Gli elementi con [data-reveal] partono nascosti e li accende
    l'IntersectionObserver in useReveal aggiungendo .is-in. */

@@ -6,7 +6,7 @@
 export const persona = {
   nome: "Martino Parisi",
   handle: "mar7yyy",
-  ruolo: "Sviluppatore full stack",
+  ruolo: "Programmatore full stack",
   luogo: "Rovereto, Trentino",
   claim: "Costruisco cose che funzionano anche quando nessuno guarda.",
   bio: [
@@ -55,9 +55,17 @@ export type Progetto = {
   stato: string;
   href?: string;
   hrefLabel?: string;
+  /** Sito giù: il bottone resta visibile ma non è un link. */
+  offline?: boolean;
   repo?: string;
   repoLabel?: string;
   accento: "viola" | "ciano";
+  /**
+   * Logotipo del progetto, da /public/loghi: prende il posto del titolo.
+   * Colori del progetto in index.css sotto html[data-tema=<id>], caratteri
+   * sotto [data-progetto=<id>].
+   */
+  logo: string;
   stack: string[];
   punti: { titolo: string; testo: string }[];
   numeri: { valore: string; etichetta: string }[];
@@ -77,12 +85,13 @@ export const progetti: Progetto[] = [
     descrizione:
       "Una mappa interattiva dove ogni bar viene giudicato su cinque cose che contano: quanto costa, quanto sono buoni i drink, quanta scelta c'è, quanto ci si sta bene e se gli orari sono quelli giusti. Nessun punteggio calato dall'alto: il voto è della comunità. Stesso account e stessi dati su web, Android e iPhone.",
     anno: "2026",
-    stato: "In sviluppo attivo",
-    href: "https://rabar.up.railway.app",
+    stato: "Pre-lancio",
+    href: "https://www.rabar.it",
     hrefLabel: "Apri RaBar",
     repo: "https://github.com/orgs/barscore/",
     repoLabel: "Organizzazione GitHub",
     accento: "ciano",
+    logo: "/loghi/rabar.svg",
     stack: [
       "React",
       "Vite",
@@ -144,10 +153,12 @@ export const progetti: Progetto[] = [
     descrizione:
       "Piattaforma di video e live streaming costruita su un patto semplice con i creator: le regole stanno scritte, e non cambiano di nascosto. Percentuali dichiarate, soglie pubbliche, moderazione fatta da persone. Vive su watchmart.it, ma il progetto si chiama MART.",
     anno: "2026",
-    stato: "Online",
+    stato: "In sviluppo",
     href: "https://watchmart.it/landing",
-    hrefLabel: "Apri MART",
+    hrefLabel: "Presto online",
+    offline: true,
     accento: "viola",
+    logo: "/loghi/mart.png",
     stack: [
       "React",
       "TypeScript",
@@ -199,6 +210,71 @@ export const progetti: Progetto[] = [
       },
     ],
   },
+  {
+    id: "nutriquore",
+    nome: "NutriQuore",
+    tagline: "La spesa giusta, già scritta.",
+    descrizione:
+      "Un'app che compone la lista della spesa con i prodotti, i prezzi e le offerte del supermercato dove fai la spesa, su misura per chi siede alla tua tavola, e ti suggerisce cosa cucinare con quello che compri. Dietro c'è un sistema intero: app per iPhone e Android, pannello per i supermercati, app ordini per il personale e pannello per la nutrizionista. Non è un dispositivo medico: niente calorie, niente diagnosi.",
+    anno: "2026",
+    stato: "Pre-lancio",
+    href: "https://www.nutriquore.it",
+    hrefLabel: "Apri NutriQuore",
+    accento: "ciano",
+    logo: "/loghi/nutriquore.svg",
+    stack: [
+      "SwiftUI",
+      "GRDB",
+      "Kotlin",
+      "Jetpack Compose",
+      "Supabase",
+      "Postgres",
+      "Deno",
+      "React",
+      "Vite",
+    ],
+    punti: [
+      {
+        titolo: "La lista parte dallo scaffale",
+        testo:
+          "Il supermercato carica il suo catalogo e in lista finisce solo quello che c'è davvero nel punto vendita, preferendo offerte e prodotti freschi di giornata. Niente lista teorica da correggere in corsia.",
+      },
+      {
+        titolo: "Carrelli a tema, ricette dalla lista",
+        testo:
+          "Bambini, sport, leggerezza: dici per chi cucini e cosa non vuoi trovare. Le ricette partono da quello che hai comprato, e alle domande della community risponde una nutrizionista vera.",
+      },
+      {
+        titolo: "Due app native, un solo comportamento",
+        testo:
+          "SwiftUI su iPhone, Kotlin su Android, entrambe offline-first su un database locale. La logica che sceglie ricette e prodotti è scritta due volte e verificata identica, piatto per piatto.",
+      },
+      {
+        titolo: "Anche dalla parte del negozio",
+        testo:
+          "Pannello per il punto vendita con import del gestionale, statistiche e ordini con ritiro a fascia oraria, più un'app per chi prepara la spesa. Il negozio piccolo entra spuntando i prodotti che ha.",
+      },
+    ],
+    numeri: [
+      { valore: "2", etichetta: "App native" },
+      { valore: "0", etichetta: "Calorie da contare" },
+      { valore: "0 €", etichetta: "Per chi fa la spesa" },
+    ],
+    shot: [
+      {
+        src: "/img/nutriquore-home.webp",
+        alt: "NutriQuore: la home con i pasti del giorno e la lista della spesa",
+        nota: "Home dell'app con i pasti del giorno",
+        ratio: "9 / 19.5",
+      },
+      {
+        src: "/img/nutriquore-sito.webp",
+        alt: "NutriQuore: la home del sito nutriquore.it",
+        nota: "Home desktop di nutriquore.it",
+        ratio: "16 / 9",
+      },
+    ],
+  },
 ];
 
 /** Sezione "altri progetti": si raccontano, non si linkano. */
@@ -235,11 +311,29 @@ export const altriProgetti = [
       "Convertitore di file, unità, valute e testo che girava interamente nel browser: FFmpeg compilato in WebAssembly per audio e video, e Pyodide per eseguire davvero la libreria Python pint sulle unità di misura. I file non lasciavano mai il dispositivo. Progetto chiuso per problemi strutturali sul database, ma è quello che mi ha insegnato di più su cosa può fare il browser da solo.",
     stack: ["FFmpeg.wasm", "Pyodide", "jsPDF", "TypeScript"],
   },
+  {
+    id: "organizer",
+    nome: "Organizer",
+    tipo: "Gestore di progetti multipiattaforma — in costruzione",
+    testo:
+      "Progetti con scadenze, task con priorità e checklist, vista Oggi, matrice di Eisenhower e calendario. Gira su web, Linux, iPhone, iPad, Apple Watch e Mac, ed è local-first: ogni client lavora offline sul suo database e sincronizza appena può, risolvendo i conflitti colonna per colonna. Il backend è un Supabase ridotto all'osso che ospito sul mio server.",
+    stack: ["React", "Dexie", "Tauri", "SwiftUI", "GRDB", "Postgres"],
+  },
+  {
+    id: "gyyym",
+    nome: "gyyym",
+    tipo: "App per la palestra, solo per me",
+    testo:
+      "Scheda degli esercizi, piano alimentare e modalità allenamento, su iPhone e Apple Watch. Il recupero tra le serie corre nella Dynamic Island e suona anche a telefono bloccato; i progressi si leggono su una mappa dei muscoli. Niente calorie e niente App Store: il telefono è la fonte di verità, e una copia completa finisce su un mio server a ogni allenamento.",
+    stack: ["SwiftUI", "SwiftData", "ActivityKit", "watchOS", "HealthKit", "Node"],
+  },
 ] as const;
+
+/** Invito sotto il palco bloccato dei progetti. */
+export const scorri = "Continua a scorrere";
 
 export const sezioni = [
   { id: "home", label: "Inizio" },
   { id: "progetti", label: "Progetti" },
   { id: "altro", label: "Altro" },
-  { id: "contatti", label: "Contatti" },
 ] as const;

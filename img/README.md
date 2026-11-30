@@ -28,6 +28,8 @@ posto: non serve toccare il codice.
 | `rabar-scheda.png` → `.webp` | Secondo telefono, dietro RaBar | Scheda di un locale col grafico dei cinque punteggi | verticale — 1179x2556 px |
 | `mart-live.png` → `.webp` | Telefono di MART | Una diretta con la chat a lato, vista mobile | 9:19.5 — 1170x2532 px |
 | `mart-home.png` → `.webp` | Finestra browser, dietro MART | Home desktop con il catalogo dei video | orizzontale — 1920x1080 px |
+| `nutriquore-home.jpg` → `.webp` | Telefono di NutriQuore | Home dell'app, già senza cornice (da `nutriquore/landing/public/app-home.jpg`) | 9:19.5 — 750x1627 px |
+| `nutriquore-sito.png` → `.webp` | Finestra browser, dietro NutriQuore | Home di nutriquore.it | orizzontale — 1920x1080 px |
 | `logo.png` | Marchio: favicon, icona iOS, logo in nav, card di `/identity` | Il marchio su fondo pieno, tanto lo script lo scontorna da solo | quadrato — 1024x1024 px |
 | `og-image.png` | Anteprima quando linki il sito | **Generata dallo script** | 1200x630 px |
 | `apple-touch-icon.png` | Icona su iOS | **Generata dallo script** | 180x180 px |

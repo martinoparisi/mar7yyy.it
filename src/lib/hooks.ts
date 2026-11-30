@@ -23,7 +23,12 @@ function getObserver() {
   return observer;
 }
 
-export function useReveal<T extends HTMLElement>() {
+/**
+ * `subito`: accende tutto al montaggio, senza aspettare l'observer. Serve alla
+ * prima schermata: in una finestra bassa (o su un telefono alto) quello che sta
+ * nell'ultimo 12% non si accendeva finché non si scorreva.
+ */
+export function useReveal<T extends HTMLElement>(subito = false) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -31,6 +36,11 @@ export function useReveal<T extends HTMLElement>() {
     const targets = el.hasAttribute("data-reveal")
       ? [el, ...el.querySelectorAll("[data-reveal]")]
       : Array.from(el.querySelectorAll("[data-reveal]"));
+    if (subito) {
+      void el.offsetHeight; // stile nascosto già calcolato: così la transizione parte
+      targets.forEach((t) => t.classList.add("is-in"));
+      return;
+    }
     const io = getObserver();
     targets.forEach((t) => io.observe(t));
     return () => targets.forEach((t) => io.unobserve(t));

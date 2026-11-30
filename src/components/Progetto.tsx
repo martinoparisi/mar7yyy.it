@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { useReveal, useSectionProgress } from "../lib/hooks";
 import { Finestra, Pill, Shot, Telefono } from "./ui";
-import type { Progetto } from "../data/content";
+import { scorri, type Progetto } from "../data/content";
 
 /**
  * Sezione prodotto in stile pagina Apple: il palco resta fermo (sticky)
@@ -15,6 +16,27 @@ export default function ProgettoSezione({
 }) {
   const [ref, p] = useSectionProgress<HTMLDivElement>();
   const revealRef = useReveal<HTMLDivElement>();
+
+  // Finché la sezione sta al centro dello schermo la pagina prende il tema
+  // del progetto (vedi [data-tema] in index.css). Esce solo se il tema è
+  // ancora il suo: tra due sezioni attaccate l'ordine degli eventi non conta.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const html = document.documentElement;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) html.dataset.tema = progetto.id;
+        else if (html.dataset.tema === progetto.id) delete html.dataset.tema;
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (html.dataset.tema === progetto.id) delete html.dataset.tema;
+    };
+  }, [ref, progetto.id]);
 
   const n = progetto.punti.length;
   // Il primo 15% e l'ultimo 15% dello scroll servono a entrare e uscire.
@@ -34,8 +56,13 @@ export default function ProgettoSezione({
     : "";
 
   return (
-    <div ref={ref} className="relative" style={{ height: `${140 + n * 55}vh` }}>
-      <div className="sticky top-0 flex min-h-[100svh] items-center overflow-hidden px-6 py-24 md:px-12">
+    <div
+      ref={ref}
+      data-progetto={progetto.id}
+      className="palco-wrap relative"
+      style={{ "--palco-h": `${100 + n * 35}vh` } as React.CSSProperties}
+    >
+      <div className="palco flex items-center overflow-hidden px-6 py-24 md:px-12">
         <div
           ref={revealRef}
           className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20"
@@ -61,7 +88,7 @@ export default function ProgettoSezione({
               data-reveal
               style={{ "--reveal-delay": "60ms" } as React.CSSProperties}
             >
-              {progetto.nome}
+              <img src={progetto.logo} alt={progetto.nome} className="h-[0.8em] w-auto max-w-full object-contain object-left" />
             </h3>
 
             <p
@@ -87,7 +114,7 @@ export default function ProgettoSezione({
                 return (
                   <li
                     key={punto.titolo}
-                    className="relative border-l pl-5 transition-all duration-700 ease-[var(--ease-out-expo)]"
+                    className="punto relative border-l pl-5 transition-all duration-700 ease-[var(--ease-out-expo)]"
                     style={{
                       borderColor: on ? accento : "var(--color-line)",
                       paddingTop: on ? "0.9rem" : "0.55rem",
@@ -97,7 +124,7 @@ export default function ProgettoSezione({
                   >
                     <h4 className="text-[0.95rem] font-medium">{punto.titolo}</h4>
                     <div
-                      className="grid transition-all duration-700 ease-[var(--ease-out-expo)]"
+                      className="punto-testo grid transition-all duration-700 ease-[var(--ease-out-expo)]"
                       style={{ gridTemplateRows: on ? "1fr" : "0fr" }}
                     >
                       <p className="overflow-hidden text-sm leading-relaxed text-ink-dim">
@@ -116,7 +143,14 @@ export default function ProgettoSezione({
             </div>
 
             <div className="flex flex-wrap gap-3" data-reveal>
-              {progetto.href && (
+              {progetto.offline ? (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex cursor-not-allowed items-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink-faint"
+                >
+                  {progetto.hrefLabel}
+                </span>
+              ) : progetto.href && (
                 <a
                   href={progetto.href}
                   target="_blank"
@@ -233,10 +267,22 @@ export default function ProgettoSezione({
             </div>
           </div>
         </div>
+
+        {/* Senza un invito il palco fermo sembra la fine della pagina. */}
+        <div
+          className="palco-hint eyebrow pointer-events-none absolute inset-x-0 bottom-7 items-center justify-center gap-3 transition-opacity duration-500"
+          style={{ opacity: p < 0.9 ? 1 : 0 }}
+        >
+          <span style={{ color: accento }}>
+            {attivo + 1}/{n}
+          </span>
+          {scorri}
+          <span className="animate-[float-y_1.6s_ease-in-out_infinite]">↓</span>
+        </div>
       </div>
 
       {/* barra di avanzamento della sezione */}
-      <div className="sticky bottom-0 z-10 h-px w-full bg-line">
+      <div className="sticky bottom-0 z-10 h-0.5 w-full bg-line">
         <div
           className="h-full origin-left"
           style={{ background: accento, transform: `scaleX(${p})` }}

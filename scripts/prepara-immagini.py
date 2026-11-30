@@ -23,10 +23,10 @@ USCITA = RADICE / "public" / "img"
 
 # nome sorgente -> (riquadro dello schermo, larghezza finale, nome in uscita)
 RITAGLI = {
-    "rabar-mappa.png": ((44, 38, 867, 1835), 700, "rabar-mappa.webp"),
+    # rabar (30/11): screenshot pieni dell'iPhone, 1179x2556, senza mockup né barra.
+    "rabar-mappa.png": ((0, 0, 1179, 2556), 700, "rabar-mappa.webp"),
     "mart-live.png": ((50, 47, 887, 1874), 700, "mart-live.webp"),
-    # Senza mockup, ma con la barra di scorrimento sul bordo destro da togliere.
-    "rabar-scheda.png": ((0, 0, 1162, 2556), 620, "rabar-scheda.webp"),
+    "rabar-scheda.png": ((0, 0, 1179, 2556), 620, "rabar-scheda.webp"),
 }
 
 # Immagini senza cornice. rapporto None = tieni quello che ha: tagliare una
@@ -34,6 +34,9 @@ RITAGLI = {
 SEMPLICI = {
     "ritratto.jpg": (4 / 5, 1000, "ritratto.webp"),
     "mart-home.png": (None, 1600, "mart-home.webp"),
+    # Screenshot dell'app già senza cornice, e la home di nutriquore.it a 1920x1080.
+    "nutriquore-home.jpg": (None, 700, "nutriquore-home.webp"),
+    "nutriquore-sito.png": (None, 1600, "nutriquore-sito.webp"),
 }
 
 # Palette della brand identity (vedi /identity e src/index.css).

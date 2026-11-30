@@ -1,6 +1,7 @@
 import { useReveal } from "../lib/hooks";
 import { persona } from "../data/content";
 import { scrollTo } from "../lib/scroll";
+import Contatti from "./Contatti";
 
 /** Spezza una parola in caratteri animabili uno per uno. */
 function Lettere({ testo, ritardo = 0 }: { testo: string; ritardo?: number }) {
@@ -20,18 +21,20 @@ function Lettere({ testo, ritardo = 0 }: { testo: string; ritardo?: number }) {
 }
 
 export default function Hero() {
-  const ref = useReveal<HTMLElement>();
+  const ref = useReveal<HTMLElement>(true);
   const [nome, cognome] = persona.nome.split(" ");
 
   return (
     <section
       ref={ref}
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-center px-6 pb-24 pt-32 md:px-12"
+      className="relative flex min-h-[100svh] flex-col px-6 pb-10 pt-28 md:justify-center md:px-12 md:pb-24 md:pt-32"
     >
-      <div className="mx-auto w-full max-w-7xl">
+      {/* Mobile: nome e frase al centro, pulsanti in fondo. I due mt-auto (testata
+          e pulsanti) si dividono a metà lo spazio libero. */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:block md:flex-none">
         <div
-          className="mb-8 flex items-center gap-3"
+          className="mb-8 mt-auto flex items-center gap-3 md:mt-0"
           data-reveal
           style={{ "--reveal-delay": "200ms" } as React.CSSProperties}
         >
@@ -57,9 +60,9 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-end">
+        <div className="contents md:mt-12 md:grid md:grid-cols-[1.1fr_1fr] md:items-end md:gap-10">
           <p
-            className="max-w-xl text-balance text-lg leading-relaxed text-ink-dim md:text-xl"
+            className="mt-12 max-w-xl text-balance text-lg leading-relaxed text-ink-dim md:mt-0 md:text-xl"
             data-reveal
             style={{ "--reveal-delay": "700ms" } as React.CSSProperties}
           >
@@ -67,7 +70,7 @@ export default function Hero() {
           </p>
 
           <div
-            className="flex flex-wrap items-center gap-3 md:justify-end"
+            className="mt-auto flex flex-wrap items-center gap-3 pt-10 md:mt-0 md:justify-end md:pt-0"
             data-reveal
             style={{ "--reveal-delay": "820ms" } as React.CSSProperties}
           >
@@ -82,20 +85,14 @@ export default function Hero() {
                 aria-hidden="true"
               />
             </button>
-            <button
-              type="button"
-              onClick={() => scrollTo("#contatti")}
-              className="glass rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-line-strong hover:bg-black/[0.04]"
-            >
-              Contattami
-            </button>
+            <Contatti />
           </div>
         </div>
       </div>
 
       {/* Indicatore di scroll */}
       <div
-        className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
+        className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
         data-reveal
         style={{ "--reveal-delay": "1100ms" } as React.CSSProperties}
       >
