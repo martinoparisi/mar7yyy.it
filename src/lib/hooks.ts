@@ -51,13 +51,17 @@ export function useReveal<T extends HTMLElement>(subito = false) {
 /**
  * Tilt 3D reale al passaggio del mouse. Scrive su custom property
  * invece che su style.transform così il CSS resta padrone della transizione.
+ * Mouse e misure li prende dal genitore, che non ruota: se li prendesse dalla
+ * card, inclinandosi uscirebbe da sotto il cursore, scatterebbe un
+ * pointerleave e la card tornerebbe dritta, in loop.
  */
 export function useTilt<T extends HTMLElement>(intensita = 9) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    const area = el?.parentElement;
+    if (!el || !area) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover)").matches) return;
 
@@ -65,7 +69,7 @@ export function useTilt<T extends HTMLElement>(intensita = 9) {
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
+        const r = area.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
         el.style.setProperty("--tilt-x", `${-py * intensita}deg`);
@@ -80,12 +84,12 @@ export function useTilt<T extends HTMLElement>(intensita = 9) {
       el.style.setProperty("--tilt-y", "0deg");
     };
 
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
+    area.addEventListener("pointermove", onMove);
+    area.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
+      area.removeEventListener("pointermove", onMove);
+      area.removeEventListener("pointerleave", onLeave);
     };
   }, [intensita]);
 

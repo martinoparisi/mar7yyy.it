@@ -13,11 +13,11 @@ export default function Altri() {
     >
       <div className="mx-auto max-w-7xl">
         <TitoloSezione
-          numero="03"
+          numero="04"
           occhiello="Altri progetti"
           titolo={
             <>
-              Roba che ho costruito
+              Progetti personali,
               <br />
               <span className="text-ink-faint">per capire come si fa.</span>
             </>
@@ -29,9 +29,9 @@ export default function Altri() {
           data-reveal
           style={{ "--reveal-delay": "140ms" } as React.CSSProperties}
         >
-          Progetti personali, nati da un problema mio o di qualcuno che conosco.
-          Qui non c'è un link da cliccare: c'è quello che fanno e perché sono
-          fatti così.
+          App nate da un problema mio o di qualcuno che conosco. Non sono
+          online per tutti, ma qui ti racconto cosa fanno e perché le ho fatte
+          così.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2">

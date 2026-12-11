@@ -136,10 +136,10 @@ export function Card({
   const ref = useTilt<HTMLDivElement>(tilt);
 
   return (
-    <div className="scene-3d h-full">
+    <div className="scene-3d group h-full">
       <div
         ref={ref}
-        className={`glass edge-glow group relative h-full overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:border-line-strong hover:shadow-[0_40px_90px_-40px_color-mix(in_oklab,var(--color-viola)_60%,transparent)] hover:[&::after]:opacity-100 ${className}`}
+        className={`glass edge-glow relative h-full overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-out-expo)] group-hover:border-line-strong group-hover:shadow-[0_40px_90px_-40px_color-mix(in_oklab,var(--color-viola)_60%,transparent)] group-hover:[&::after]:opacity-100 ${className}`}
         style={{
           transform:
             "rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(0)",

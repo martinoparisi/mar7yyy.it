@@ -13,9 +13,9 @@ export default function Chi() {
           occhiello="Chi sono"
           titolo={
             <>
-              Scrivo software.
+              Piacere, Martino.
               <br />
-              <span className="text-ink-faint">Web, mobile e quello sotto.</span>
+              <span className="text-ink-faint">Sviluppatore full stack.</span>
             </>
           }
         />

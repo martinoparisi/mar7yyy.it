@@ -8,10 +8,11 @@ export const persona = {
   handle: "mar7yyy",
   ruolo: "Programmatore full stack",
   luogo: "Rovereto, Trentino",
-  claim: "Costruisco cose che funzionano anche quando nessuno guarda.",
+  claim:
+    "Faccio siti e app per web, iPhone e Android, dall'idea fino al giorno in cui vanno online.",
   bio: [
-    "Scrivo software full stack: web, mobile e la parte noiosa sotto, quella che tiene su tutto.",
-    "Mi interessano i progetti dove le regole sono scritte e non cambiano di nascosto — nei prodotti che faccio, la logica è leggibile e i conti tornano.",
+    "Sono di Rovereto e mi piace seguire un progetto per intero: l'interfaccia, le app native per iPhone e Android, il server e il database, fino alla messa online.",
+    "Quasi tutto quello che faccio nasce da un problema concreto, mio o di qualcuno che conosco. Ci tengo che un'app faccia esattamente quello che promette: semplice da usare, senza farti perdere tempo. Lavoro soprattutto in TypeScript, Swift e Kotlin.",
   ],
 };
 
@@ -21,28 +22,28 @@ export const links = [
     label: "Email",
     value: "martinoparisi@mar7yyy.it",
     href: "mailto:martinoparisi@mar7yyy.it",
-    nota: "Il modo più veloce per parlarmi",
+    nota: "Scrivimi per proposte e collaborazioni",
   },
   {
     id: "github",
     label: "GitHub",
     value: "@martinoparisi",
     href: "https://github.com/martinoparisi",
-    nota: "Codice, quasi tutto in TypeScript",
+    nota: "Il codice dei miei progetti, quasi tutto in TypeScript",
   },
   {
     id: "instagram",
     label: "Instagram",
     value: "@mar7yyy.dev",
     href: "https://instagram.com/mar7yyy.dev",
-    nota: "La parte non tecnica",
+    nota: "Quello che faccio quando non programmo",
   },
   {
     id: "discord",
     label: "Discord",
     value: "mar7yyy",
     href: "https://discordapp.com/users/730430436035133450",
-    nota: "Per le cose che si spiegano meglio a voce",
+    nota: "Se preferisci parlarne a voce",
   },
 ] as const;
 
@@ -81,7 +82,7 @@ export const progetti: Progetto[] = [
   {
     id: "rabar",
     nome: "RaBar",
-    tagline: "La mappa dei bar, votata da chi ci va davvero.",
+    tagline: "La mappa dei bar, con i voti di chi ci è stato.",
     descrizione:
       "Una mappa interattiva dove ogni bar viene giudicato su cinque cose che contano: quanto costa, quanto sono buoni i drink, quanta scelta c'è, quanto ci si sta bene e se gli orari sono quelli giusti. Nessun punteggio calato dall'alto: il voto è della comunità. Stesso account e stessi dati su web, Android e iPhone.",
     anno: "2026",
@@ -149,7 +150,7 @@ export const progetti: Progetto[] = [
   {
     id: "mart",
     nome: "MART",
-    tagline: "Video e live, dalla parte di chi li fa.",
+    tagline: "Video e live streaming, con regole chiare per chi crea.",
     descrizione:
       "Piattaforma di video e live streaming costruita su un patto semplice con i creator: le regole stanno scritte, e non cambiano di nascosto. Percentuali dichiarate, soglie pubbliche, moderazione fatta da persone. Vive su watchmart.it, ma il progetto si chiama MART.",
     anno: "2026",
@@ -213,7 +214,7 @@ export const progetti: Progetto[] = [
   {
     id: "nutriquore",
     nome: "NutriQuore",
-    tagline: "La spesa giusta, già scritta.",
+    tagline: "La spesa pronta, con i prodotti del tuo supermercato.",
     descrizione:
       "Un'app che compone la lista della spesa con i prodotti, i prezzi e le offerte del supermercato dove fai la spesa, su misura per chi siede alla tua tavola, e ti suggerisce cosa cucinare con quello che compri. Dietro c'è un sistema intero: app per iPhone e Android, pannello per i supermercati, app ordini per il personale e pannello per la nutrizionista. Non è un dispositivo medico: niente calorie, niente diagnosi.",
     anno: "2026",
@@ -277,6 +278,42 @@ export const progetti: Progetto[] = [
   },
 ];
 
+/** Sezione "valori": ogni valore porta la prova, presa dai progetti. */
+export const valori = [
+  {
+    id: "promesse",
+    titolo: "Fa quello che promette",
+    testo:
+      "Un'app deve fare bene quello che dice, senza sorprese. Se una cosa non la fa, lo scrivo chiaro invece di lasciartelo scoprire dopo.",
+    prova:
+      "NutriQuore dice subito che non è un dispositivo medico, SchedinaLab che non promette vincite.",
+  },
+  {
+    id: "regole",
+    titolo: "Regole scritte in chiaro",
+    testo:
+      "Prezzi, percentuali e condizioni stanno dove li vedi, non in fondo a un contratto. Sai in anticipo come funziona.",
+    prova:
+      "Su MART le percentuali per i creator e le soglie per la verifica sono sulla pagina.",
+  },
+  {
+    id: "dati",
+    titolo: "I tuoi dati restano tuoi",
+    testo:
+      "Quando si può, i dati stanno sul tuo dispositivo e l'app funziona anche offline. Niente account se non servono.",
+    prova:
+      "GestioneSoldi funziona senza account e senza server, Organizer lavora offline e sincronizza quando può.",
+  },
+  {
+    id: "persone",
+    titolo: "Le persone prima dei bot",
+    testo:
+      "Quando una decisione pesa su qualcuno, la prende una persona. L'automazione aiuta, ma non decide al posto tuo.",
+    prova:
+      "Su MART le segnalazioni le legge una persona, su NutriQuore alle domande risponde una nutrizionista vera.",
+  },
+] as const;
+
 /** Sezione "altri progetti": si raccontano, non si linkano. */
 export const altriProgetti = [
   {
@@ -326,6 +363,14 @@ export const altriProgetti = [
     testo:
       "Scheda degli esercizi, piano alimentare e modalità allenamento, su iPhone e Apple Watch. Il recupero tra le serie corre nella Dynamic Island e suona anche a telefono bloccato; i progressi si leggono su una mappa dei muscoli. Niente calorie e niente App Store: il telefono è la fonte di verità, e una copia completa finisce su un mio server a ogni allenamento.",
     stack: ["SwiftUI", "SwiftData", "ActivityKit", "watchOS", "HealthKit", "Node"],
+  },
+  {
+    id: "employyyer",
+    nome: "employyyer",
+    tipo: "Ore e spese di lavoro, solo per me",
+    testo:
+      "Timbro inizio, pause e fine dal telefono, e il tempo corre nella Dynamic Island finché non stacco. Va bene da dipendente e da freelance: per il contratto conta gli straordinari, saltando i festivi, e tiene il saldo di ferie e permessi; per i clienti moltiplica le ore per la tariffa e dice quanto fatturare. Gli scontrini si scansionano con la fotocamera, i chilometri diventano rimborso e a fine mese esce un PDF con il riepilogo e tutte le ricevute. Niente App Store: i dati stanno sul telefono e una copia finisce su un mio server.",
+    stack: ["SwiftUI", "SwiftData", "ActivityKit", "VisionKit", "Node"],
   },
 ] as const;
 

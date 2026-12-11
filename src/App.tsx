@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Chi from "./components/Chi";
 import ProgettoSezione from "./components/Progetto";
 import Altri from "./components/Altri";
+import Valori from "./components/Valori";
 import { TitoloSezione } from "./components/ui";
 import { progetti, persona, links } from "./data/content";
 import { initScroll } from "./lib/scroll";
@@ -48,6 +49,7 @@ export default function App() {
         <main>
           <Hero />
           <Chi />
+          <Valori />
 
           <section id="progetti" className="relative">
             <div
@@ -55,7 +57,7 @@ export default function App() {
               className="mx-auto max-w-7xl px-6 pb-4 pt-20 md:px-12 md:pt-32"
             >
               <TitoloSezione
-                numero="02"
+                numero="03"
                 occhiello="Progetti principali"
                 titolo={
                   <>
