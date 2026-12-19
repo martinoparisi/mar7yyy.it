@@ -30,9 +30,10 @@ posto: non serve toccare il codice.
 | `mart-home.png` → `.webp` | Finestra browser, dietro MART | Home desktop con il catalogo dei video | orizzontale — 1920x1080 px |
 | `nutriquore-home.jpg` → `.webp` | Telefono di NutriQuore | Home dell'app, già senza cornice (da `nutriquore/landing/public/app-home.jpg`) | 9:19.5 — 750x1627 px |
 | `nutriquore-sito.png` → `.webp` | Finestra browser, dietro NutriQuore | Home di nutriquore.it | orizzontale — 1920x1080 px |
-| `logo.png` | Marchio: favicon, icona iOS, logo in nav, card di `/identity` | Il marchio su fondo pieno, tanto lo script lo scontorna da solo | quadrato — 1024x1024 px |
+| `logo.png` | Marchio: favicon, icona iOS, logo in nav, card di `/identity` | Il marchio, su fondo trasparente o crema: lo script lo scontorna da solo | quadrato — 1024x1024 px |
 | `og-image.png` | Anteprima quando linki il sito | **Generata dallo script** | 1200x630 px |
 | `apple-touch-icon.png` | Icona su iOS | **Generata dallo script** | 180x180 px |
+| `public/logo.png` | `https://mar7yyy.it/logo.png` | **Copiato dallo script** da `logo.png`, identico | 1024x1024 px |
 | `favicon-32/192/512.png`, `favicon.ico`, `logo.webp` | Icone del browser, manifest e logo in pagina | **Generati dallo script** | — |
 
 Note:

@@ -14,6 +14,7 @@ schifo. RITAGLI tiene le coordinate dello schermo dentro ogni sorgente: sono
 misurate a mano, un'immagine nuova va aggiunta qui.
 """
 
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -149,7 +150,12 @@ def carica_marchio() -> Image.Image:
     """
     import numpy as np
 
-    a = np.asarray(Image.open(trova(MARCHIO)).convert("RGB")).astype(np.int16)
+    # Il PNG e' trasparente ma lo scontorno qui sotto parte da un fondo pieno:
+    # si usa la crema originale, la stessa rimasta nei bordi sfumati.
+    im = Image.open(trova(MARCHIO)).convert("RGBA")
+    tela = Image.new("RGBA", im.size, (253, 235, 212, 255))
+    tela.alpha_composite(im)
+    a = np.asarray(tela.convert("RGB")).astype(np.int16)
     distanza = np.abs(a - a[4, 4]).sum(2)
     alfa = np.clip(distanza / 60, 0, 1)
 
@@ -190,6 +196,9 @@ def genera_icone() -> None:
     # 256 basta: il posto piu' grande dove compare e' la card di /identity.
     salva(marchio_quadrato(256, 0.02).quantize(64).convert("RGBA"),
           USCITA / "logo.webp")
+
+    # Il marchio originale, a indirizzo fisso: https://mar7yyy.it/logo.png
+    shutil.copyfile(trova(MARCHIO), USCITA.parent / "logo.png")
 
     # /favicon.ico lo chiedono ancora crawler e vecchi browser.
     ico = USCITA.parent / "favicon.ico"
