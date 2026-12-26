@@ -218,7 +218,7 @@ export const progetti: Progetto[] = [
     descrizione:
       "Un'app che compone la lista della spesa con i prodotti, i prezzi e le offerte del supermercato dove fai la spesa, su misura per chi siede alla tua tavola, e ti suggerisce cosa cucinare con quello che compri. Dietro c'è un sistema intero: app per iPhone e Android, pannello per i supermercati, app ordini per il personale e pannello per la nutrizionista. Non è un dispositivo medico: niente calorie, niente diagnosi.",
     anno: "2026",
-    stato: "Pre-lancio",
+    stato: "In vendita",
     href: "https://www.nutriquore.it",
     hrefLabel: "Apri NutriQuore",
     accento: "ciano",
@@ -302,7 +302,7 @@ export const valori = [
     testo:
       "Quando si può, i dati stanno sul tuo dispositivo e l'app funziona anche offline. Niente account se non servono.",
     prova:
-      "GestioneSoldi funziona senza account e senza server, Organizer lavora offline e sincronizza quando può.",
+      "GestioneSoldi funziona senza account e senza server, diaryyy tiene tutto sul Mac senza mandare niente fuori.",
   },
   {
     id: "persone",
@@ -314,10 +314,11 @@ export const valori = [
   },
 ] as const;
 
-/** Sezione "altri progetti": si raccontano, non si linkano. */
+/** Sezione "altri progetti": si raccontano, con il link al codice. */
 export const altriProgetti = [
   {
     id: "gestionesoldi",
+    repo: "https://github.com/martinoparisi/gestionesoldi",
     nome: "GestioneSoldi",
     tipo: "PWA finanze personali",
     testo:
@@ -326,6 +327,7 @@ export const altriProgetti = [
   },
   {
     id: "schedinalab",
+    repo: "https://github.com/martinoparisi/schedinalab",
     nome: "SchedinaLab",
     tipo: "Analisi statistica sul calcio",
     testo:
@@ -334,6 +336,7 @@ export const altriProgetti = [
   },
   {
     id: "bot_investimenti",
+    repo: "https://github.com/martinoparisi/bot_investimenti",
     nome: "Analisi Mercati",
     tipo: "Analisi quantitativa di borsa",
     testo:
@@ -342,6 +345,7 @@ export const altriProgetti = [
   },
   {
     id: "convertimelo",
+    repo: "https://github.com/martinoparisi/convertimelo",
     nome: "Convertimelo",
     tipo: "Convertitore tutto-in-uno — archiviato",
     testo:
@@ -349,15 +353,8 @@ export const altriProgetti = [
     stack: ["FFmpeg.wasm", "Pyodide", "jsPDF", "TypeScript"],
   },
   {
-    id: "organizer",
-    nome: "Organizer",
-    tipo: "Gestore di progetti multipiattaforma — in costruzione",
-    testo:
-      "Progetti con scadenze, task con priorità e checklist, vista Oggi, matrice di Eisenhower e calendario. Gira su web, Linux, iPhone, iPad, Apple Watch e Mac, ed è local-first: ogni client lavora offline sul suo database e sincronizza appena può, risolvendo i conflitti colonna per colonna. Il backend è un Supabase ridotto all'osso che ospito sul mio server.",
-    stack: ["React", "Dexie", "Tauri", "SwiftUI", "GRDB", "Postgres"],
-  },
-  {
     id: "gyyym",
+    repo: "https://github.com/martinoparisi/gyyym",
     nome: "gyyym",
     tipo: "App per la palestra, solo per me",
     testo:
@@ -365,12 +362,31 @@ export const altriProgetti = [
     stack: ["SwiftUI", "SwiftData", "ActivityKit", "watchOS", "HealthKit", "Node"],
   },
   {
-    id: "employyyer",
-    nome: "employyyer",
-    tipo: "Ore e spese di lavoro, solo per me",
+    id: "nothc7y",
+    repo: "https://github.com/martinoparisi/nothc7y",
+    nome: "nothc7y",
+    tipo: "La notch del Mac, solo per me",
     testo:
-      "Timbro inizio, pause e fine dal telefono, e il tempo corre nella Dynamic Island finché non stacco. Va bene da dipendente e da freelance: per il contratto conta gli straordinari, saltando i festivi, e tiene il saldo di ferie e permessi; per i clienti moltiplica le ore per la tariffa e dice quanto fatturare. Gli scontrini si scansionano con la fotocamera, i chilometri diventano rimborso e a fine mese esce un PDF con il riepilogo e tutte le ricevute. Niente App Store: i dati stanno sul telefono e una copia finisce su un mio server.",
-    stack: ["SwiftUI", "SwiftData", "ActivityKit", "VisionKit", "Node"],
+      "Trasforma la notch del MacBook in un piccolo pannello. Da chiusa fa vedere cosa sta succedendo: la copertina del brano che suona, la carica, volume e luminosità al posto dei riquadri di sistema. Passandoci sopra col mouse si apre con il player, i controlli e quanto mi resta dei limiti di Claude, ChatGPT e AGY, letti dagli account che uso già. Usa API private di macOS, quindi niente App Store: è fatta per il mio Mac.",
+    stack: ["Swift", "SwiftUI", "AppKit", "CoreAudio", "MediaRemote"],
+  },
+  {
+    id: "diaryyy",
+    repo: "https://github.com/martinoparisi/diaryyy",
+    nome: "diaryyy",
+    tipo: "Diario automatico del Mac, solo per me",
+    testo:
+      "Ogni cinque secondi legge il testo della finestra in primo piano con l'OCR del Mac e ci aggiunge quello che copio negli appunti. Tutto finisce in un file di testo al giorno, a blocchi per finestra: niente screenshot salvati e niente che esce dal computer. Le app sensibili sono escluse e i numeri di carta vengono scartati. La sera un'AI lo legge e ne tira fuori il diario di cosa ho fatto.",
+    stack: ["Swift", "SwiftUI", "ScreenCaptureKit", "Vision"],
+  },
+  {
+    id: "organyyyzer",
+    repo: "https://github.com/martinoparisi/organyyyzer",
+    nome: "organyyyzer",
+    tipo: "La settimana pianificata, solo per me",
+    testo:
+      "Una specie di calendario per organizzare la settimana. Gli eventi stanno nel Calendario Apple, così si sincronizzano con iCloud e Google senza un server mio; l'app aggiunge quello che un calendario non sa fare: to-do da trascinare sulla giornata per bloccarci il tempo, quelli non fatti che passano da soli a oggi, una settimana tipo da riapplicare, obiettivi e una review della domenica con le ore per categoria. Scrivo «palestra domani alle 18» e diventa un evento, e il blocco in corso corre nella Dynamic Island. Niente App Store.",
+    stack: ["SwiftUI", "SwiftData", "EventKit", "WidgetKit", "ActivityKit"],
   },
 ] as const;
 

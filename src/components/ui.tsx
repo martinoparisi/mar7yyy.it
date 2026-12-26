@@ -136,7 +136,9 @@ export function Card({
   const ref = useTilt<HTMLDivElement>(tilt);
 
   return (
-    <div className="scene-3d group h-full">
+    // solo perspective, niente preserve-3d: col tilt il lato sotto il mouse va
+    // dietro al piano del genitore, che in 3D si prendeva i click al posto dei link
+    <div className="group h-full [perspective:1200px]">
       <div
         ref={ref}
         className={`glass edge-glow relative h-full overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-out-expo)] group-hover:border-line-strong group-hover:shadow-[0_40px_90px_-40px_color-mix(in_oklab,var(--color-viola)_60%,transparent)] group-hover:[&::after]:opacity-100 ${className}`}

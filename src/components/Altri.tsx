@@ -62,6 +62,18 @@ export default function Altri() {
                       <Pill key={s}>{s}</Pill>
                     ))}
                   </div>
+
+                  <a
+                    href={prog.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-6 inline-flex items-center gap-2 self-start font-mono text-xs text-ink-faint transition-colors duration-300 hover:text-ciano"
+                  >
+                    {prog.repo.replace("https://", "")}
+                    <span className="transition-transform duration-500 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </a>
                 </article>
               </Card>
             </div>
