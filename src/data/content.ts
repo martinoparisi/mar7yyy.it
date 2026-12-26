@@ -54,12 +54,17 @@ export type Progetto = {
   descrizione: string;
   anno: string;
   stato: string;
+  /** Stato pieno e più grande, per chi deve notarlo subito (es. «In vendita»). */
+  statoInEvidenza?: boolean;
   href?: string;
   hrefLabel?: string;
   /** Sito giù: il bottone resta visibile ma non è un link. */
   offline?: boolean;
   repo?: string;
   repoLabel?: string;
+  /** mailto accanto al bottone principale. */
+  contatto?: string;
+  contattoLabel?: string;
   accento: "viola" | "ciano";
   /**
    * Logotipo del progetto, da /public/loghi: prende il posto del titolo.
@@ -219,8 +224,11 @@ export const progetti: Progetto[] = [
       "Un'app che compone la lista della spesa con i prodotti, i prezzi e le offerte del supermercato dove fai la spesa, su misura per chi siede alla tua tavola, e ti suggerisce cosa cucinare con quello che compri. Dietro c'è un sistema intero: app per iPhone e Android, pannello per i supermercati, app ordini per il personale e pannello per la nutrizionista. Non è un dispositivo medico: niente calorie, niente diagnosi.",
     anno: "2026",
     stato: "In vendita",
+    statoInEvidenza: true,
     href: "https://www.nutriquore.it",
     hrefLabel: "Apri NutriQuore",
+    contatto: `${links[0].href}?subject=NutriQuore`,
+    contattoLabel: "Contattami",
     accento: "ciano",
     logo: "/loghi/nutriquore.svg",
     stack: [

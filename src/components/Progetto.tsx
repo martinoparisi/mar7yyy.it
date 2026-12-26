@@ -70,16 +70,29 @@ export default function ProgettoSezione({
           {/* ------------------------------- testo ------------------------------ */}
           <div className={invertito ? "lg:order-2" : ""}>
             <div className="mb-5 flex flex-wrap items-center gap-3" data-reveal>
-              <span
-                className="rounded-full px-3 py-1 font-mono text-[0.68rem]"
-                style={{
-                  color: accento,
-                  background: `color-mix(in oklab, ${accento} 14%, transparent)`,
-                  border: `1px solid color-mix(in oklab, ${accento} 30%, transparent)`,
-                }}
-              >
-                {progetto.stato}
-              </span>
+              {progetto.statoInEvidenza ? (
+                <span
+                  className="inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-sm font-medium text-void shadow-lg"
+                  style={{ background: accento }}
+                >
+                  <span className="relative flex size-2">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-void opacity-75" />
+                    <span className="relative size-2 rounded-full bg-void" />
+                  </span>
+                  {progetto.stato}
+                </span>
+              ) : (
+                <span
+                  className="rounded-full px-3 py-1 font-mono text-[0.68rem]"
+                  style={{
+                    color: accento,
+                    background: `color-mix(in oklab, ${accento} 14%, transparent)`,
+                    border: `1px solid color-mix(in oklab, ${accento} 30%, transparent)`,
+                  }}
+                >
+                  {progetto.stato}
+                </span>
+              )}
               <span className="eyebrow">{progetto.anno}</span>
             </div>
 
@@ -162,6 +175,14 @@ export default function ProgettoSezione({
                   <span className="transition-transform duration-500 group-hover:translate-x-1">
                     →
                   </span>
+                </a>
+              )}
+              {progetto.contatto && (
+                <a
+                  href={progetto.contatto}
+                  className="glass rounded-full px-6 py-3 text-sm font-medium transition-colors duration-300 hover:border-line-strong hover:bg-black/[0.04]"
+                >
+                  {progetto.contattoLabel}
                 </a>
               )}
               {progetto.repo && (
