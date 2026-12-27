@@ -1,0 +1,278 @@
+/* Pagina /nutriquore: NutriQuore spiegato a chi valuta l'acquisto.
+   Grafica di nutriquore.it (landing/comune.css + spesa.css del progetto): stessi token,
+   scontrino, quaderno, bottoni a capsula. CSS semplice, niente Tailwind: la pagina non ha JS. */
+
+:root {
+  --sfondo: #fffbf6;
+  --superficie: #f3eadb;
+  --carta: #fffdf8;
+  --inchiostro: #2e2a24;
+  --inchiostro-tenue: #675e53;
+  --terracotta: #a9503d;
+  --salvia: #5b6a4d;
+  --filetto: #d9c3a8;
+  --bordo: #8f8474;
+  --marchio-terracotta: #c76a58;
+  --su-pieno: #fffbf6;
+  --ombra: rgba(46, 42, 36, 0.16);
+  /* SF Rounded su Apple, Nunito altrove: come l'app e nutriquore.it */
+  --arrotondato: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --stampa: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --firma: "Herr Von Muellerhoff", "Snell Roundhand", cursive;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--inchiostro);
+  font-family: var(--arrotondato);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--terracotta); }
+:focus-visible { outline: 3px solid var(--salvia); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+.contenitore { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.salta { position: absolute; left: -999px; }
+.salta:focus { left: 16px; top: 16px; z-index: 99; background: var(--sfondo); padding: 8px 12px; }
+
+/* ---------- bottoni: capsula come BottoneMercato nell'app ---------- */
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px;
+  border-radius: 999px; border: 1.5px solid var(--terracotta);
+  background: var(--terracotta); color: var(--su-pieno);
+  font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.bottone:active { transform: scale(.97); opacity: .8; }
+.bottone.secondario { background: transparent; color: var(--terracotta); }
+.bottone.compatto { min-height: 42px; padding: 0 18px; font-size: 15px; }
+
+/* ---------- testata ---------- */
+.testata {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--sfondo) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--filetto);
+}
+.testata .contenitore { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+.marchio { display: flex; align-items: center; }
+.logotipo { display: block; height: 34px; width: auto; }
+.testata nav { display: flex; align-items: center; gap: 20px; }
+.testata nav a.voce { color: var(--inchiostro-tenue); text-decoration: none; font-weight: 600; font-size: 16px; }
+.testata nav a.voce:hover { color: var(--inchiostro); }
+@media (max-width: 860px) { .testata nav a.voce { display: none; } }
+@media (max-width: 380px) { .logotipo { height: 28px; } }
+
+/* ---------- apertura: testo a sinistra, scena a destra ---------- */
+.apertura { padding: 56px 0 40px; overflow-x: clip; }
+.apertura .contenitore { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: center; }
+.apertura h1 { margin-top: 14px; font-size: clamp(40px, 5.6vw, 72px); color: var(--salvia); }
+.apertura .sotto { margin-top: 22px; font-size: 20px; color: var(--inchiostro-tenue); max-width: 30em; }
+.azioni { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+/* la firma del marchio, con la pennellata terracotta sotto */
+.firma { font-family: var(--firma); font-weight: 400; letter-spacing: 0; line-height: 1.2; color: var(--salvia); width: fit-content; }
+.firma::after {
+  content: ""; display: block; width: 55%; height: .16em; margin: -.05em 4% 0 auto;
+  background: var(--marchio-terracotta);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10.5C50 6 120 2.5 198 2.2c1.5 0 1.5 1.4 0 1.6C125 5 60 8.6 4 12c-2.5.2-3.2-1.2-2-1.5Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10.5C50 6 120 2.5 198 2.2c1.5 0 1.5 1.4 0 1.6C125 5 60 8.6 4 12c-2.5.2-3.2-1.2-2-1.5Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.motto { margin-top: 30px; font-size: 64px; }
+@media (max-width: 900px) {
+  .apertura { padding-top: 36px; }
+  .apertura .contenitore { grid-template-columns: minmax(0, 1fr); }
+  .apertura .testo { text-align: center; }
+  .apertura .etichetta, .apertura .sotto, .motto { margin-inline: auto; }
+  .azioni { justify-content: center; }
+}
+
+/* scena 3D in CSS: telefono con la schermata vera e i materiali dell'app attorno, ferma */
+.scena { position: relative; height: 600px; perspective: 1400px; }
+.mondo { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(8deg) rotateY(-18deg); }
+.scena .pezzo { --z: 0px; --rz: 0deg; position: absolute; transform: translateZ(var(--z)) rotateZ(var(--rz)); }
+.telefono {
+  left: 50%; top: 50%; width: 270px; height: 568px; margin: -284px 0 0 -135px;
+  border-radius: 46px; padding: 10px;
+  background: linear-gradient(145deg, #4a443c, #1d1a17 60%);
+  box-shadow: inset 0 0 0 2px #6d665b, 30px 40px 60px var(--ombra);
+}
+.schermo { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: var(--sfondo); }
+.schermo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.schermo::after {
+  content: ""; position: absolute; top: 9px; left: 50%; width: 76px; height: 22px; margin-left: -38px;
+  background: #0d0c0b; border-radius: 20px;
+}
+.scena .scontrino-3d { width: 220px; right: -4%; top: 12%; --z: 120px; --rz: 4deg; }
+.scena .quaderno-3d { width: 250px; left: -3%; bottom: 6%; --z: 90px; --rz: -3deg; font-size: 16px; }
+/* al caricamento lo scontrino esce stampato, dall'alto in basso */
+.scena .scontrino-3d .scontrino { animation: stampaCarta 1.4s .4s cubic-bezier(.3,.6,.2,1) backwards; }
+@keyframes stampaCarta { from { clip-path: inset(0 0 100% 0); translate: 0 -30px; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+@media (max-width: 900px) {
+  .scena { height: 540px; max-width: 520px; margin: 0 auto; width: 100%; }
+  .scena .telefono { transform: scale(.88); }
+  .scena .scontrino-3d { width: 190px; right: -2%; }
+  .scena .quaderno-3d { width: 210px; left: 0; }
+}
+@media (max-width: 520px) {
+  .scena { height: 490px; }
+  .scena .telefono { transform: scale(.78); }
+  .scena .scontrino-3d { width: 160px; right: -4%; top: 18%; }
+  .scena .scontrino-3d .scontrino { font-size: 11px; padding-inline: 12px; }
+  .scena .quaderno-3d { width: 180px; left: -4%; bottom: 2%; font-size: 14px; }
+}
+
+/* ---------- materiali: lo scontrino ---------- */
+.ombra-carta { filter: drop-shadow(0 10px 14px var(--ombra)); }
+.scontrino {
+  --dente: 7px;
+  background: var(--carta);
+  padding: calc(var(--dente) + 16px) 20px calc(var(--dente) + 18px);
+  font-family: var(--stampa); font-size: 13px; color: var(--inchiostro);
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--dente) * 2) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--dente) * 2) 51% repeat-x;
+          mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--dente) * 2) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--dente) * 2) 51% repeat-x;
+}
+.scontrino .testa { text-align: center; font-weight: 700; }
+.scontrino .puntini { border-top: 1px dashed var(--bordo); margin: 10px 0; }
+.scontrino .riga { display: flex; gap: 8px; padding: 2px 0; }
+.scontrino .riga > :last-child { margin-left: auto; white-space: nowrap; text-align: right; }
+.scontrino .riga .n { flex: none; width: 2.5ch; color: var(--terracotta); font-weight: 700; }
+.scontrino .gruppo { margin: 12px 0 4px; font-size: .85em; font-weight: 700; letter-spacing: .12em; color: var(--salvia); }
+.scontrino .escluso { color: var(--inchiostro-tenue); }
+.scontrino .nota-scontrino { margin-top: 10px; font-size: .9em; color: var(--inchiostro-tenue); }
+.scontrino.largo { font-size: 15px; padding-inline: 28px; }
+.passo { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 0; border-bottom: 1px dashed var(--bordo); }
+.passo:has(+ :not(.passo)) { border-bottom: 0; }
+.passo b { font-size: 16px; }
+.passo p { grid-column: 2; color: var(--inchiostro-tenue); font-family: var(--arrotondato); font-size: 16px; }
+.passo .n { color: var(--terracotta); font-weight: 700; }
+.passo .quando { grid-column: 2; font-size: 13px; color: var(--salvia); font-weight: 700; }
+.totale { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 16px; padding-top: 12px; border-top: 2px solid var(--inchiostro); margin-top: 6px; }
+.codice-barre {
+  height: 44px; margin: 18px auto 2px; width: 70%;
+  background: repeating-linear-gradient(90deg, var(--inchiostro) 0 2px, transparent 2px 4px, var(--inchiostro) 4px 5px, transparent 5px 8px, var(--inchiostro) 8px 11px, transparent 11px 12px);
+}
+/* barre dei pesi nel punteggio */
+.peso { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 6px 0; }
+.peso i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--terracotta) var(--v), var(--superficie) var(--v)); }
+/* tabella stampata sullo scontrino */
+.scontrino table { width: 100%; border-collapse: collapse; }
+.scontrino th { text-align: left; font-size: .85em; letter-spacing: .08em; color: var(--salvia); padding: 0 0 6px; }
+.scontrino td { padding: 6px 0; border-top: 1px dashed var(--bordo); vertical-align: top; }
+.scontrino :is(th, td):not(:first-child) { padding-left: 12px; }
+.scontrino :is(th, td).num { text-align: right; white-space: nowrap; }
+.scontrino tfoot td { border-top: 2px solid var(--inchiostro); font-weight: 700; padding-top: 10px; }
+@media (max-width: 560px) { .scontrino.largo { font-size: 13px; padding-inline: 18px; } }
+
+/* ---------- materiali: il quaderno ---------- */
+.quaderno {
+  --riga: 30px;
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 47px, var(--marchio-terracotta) 47px 49px, transparent 49px),
+    repeating-linear-gradient(to bottom, var(--carta) 0 calc(var(--riga) - 1px), color-mix(in srgb, var(--salvia) 28%, transparent) calc(var(--riga) - 1px) var(--riga));
+  background-color: var(--carta);
+  /* 4px sopra: la base delle lettere cade sulla riga del foglio, non a metà */
+  padding: 4px 20px 18px 64px;
+  line-height: var(--riga);
+  font-size: 18px; font-weight: 600; color: var(--inchiostro);
+}
+.quaderno::before {
+  content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 14px;
+  background: radial-gradient(circle at 7px 15px, var(--sfondo) 5.5px, transparent 6px) 0 0 / 14px 30px repeat-y;
+}
+.quaderno .chi { display: block; font-size: 13px; font-weight: 800; color: var(--salvia); }
+.quaderno .scritta { display: block; margin-bottom: var(--riga); }
+.quaderno .scritta:last-child { margin-bottom: 0; }
+
+/* ---------- sezioni ---------- */
+section { padding: 88px 0; }
+.chiara { background: var(--superficie); }
+.chiara .quaderno::before { background: radial-gradient(circle at 7px 15px, var(--superficie) 5.5px, transparent 6px) 0 0 / 14px 30px repeat-y; }
+.titolo-sezione { font-size: clamp(34px, 4.6vw, 56px); color: var(--salvia); max-width: 16em; }
+.intro { margin-top: 16px; font-size: 20px; color: var(--inchiostro-tenue); max-width: 34em; }
+.etichetta { font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--salvia); }
+.nota { margin-top: 24px; font-size: 15px; color: var(--inchiostro-tenue); max-width: 34em; }
+.affiancati { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+@media (max-width: 860px) { .affiancati { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+
+/* carte: fondo carta, angoli dell'app */
+.carte { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.carte.strette { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.carta { padding: 24px; border-radius: 24px; background: var(--carta); box-shadow: 0 6px 18px var(--ombra); }
+.carta .etichetta { margin-bottom: 8px; }
+.carta h3 { font-size: 21px; }
+.carta p { margin-top: 8px; font-size: 16px; color: var(--inchiostro-tenue); }
+.carta .elenco { margin-top: 12px; }
+.elenco li { position: relative; padding: 4px 0 4px 20px; font-size: 16px; }
+.elenco li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 8px; height: 8px; border-radius: 50%; background: var(--marchio-terracotta); }
+.elenco li b { display: block; }
+.elenco li span { color: var(--inchiostro-tenue); }
+.elenco li + li { margin-top: 4px; }
+
+/* punti con titolo: usati in colonna accanto a scontrini e quaderni */
+.punti { margin-top: 32px; display: grid; gap: 22px; }
+.punti h3 { font-size: 20px; }
+.punti p { margin-top: 4px; font-size: 17px; color: var(--inchiostro-tenue); }
+
+/* numeri grandi */
+.numeri { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.numeri div { display: flex; flex-direction: column-reverse; }
+.numeri dd { font-size: 44px; font-weight: 800; line-height: 1; color: var(--terracotta); }
+.numeri dt { margin-top: 6px; font-size: 15px; color: var(--inchiostro-tenue); }
+@media (max-width: 560px) { .numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* parole separate da puntini terracotta, come i carrelli a tema di nutriquore.it */
+.parole { margin-top: 6px; display: flex; flex-wrap: wrap; font-weight: 700; font-size: 20px; }
+.parole li:not(:last-child)::after { content: "·"; margin-inline: 10px; color: var(--marchio-terracotta); }
+.blocco { margin-top: 40px; }
+
+/* stati di un ordine, in fila */
+.stati { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stati li { padding: 8px 16px; border-radius: 999px; background: var(--superficie); font-weight: 700; font-size: 16px; }
+.stati li:last-child { background: var(--salvia); color: var(--su-pieno); }
+.stati li:not(:last-child)::after { content: "→"; margin-left: 12px; color: var(--marchio-terracotta); }
+.stati li:not(:last-child) { background: none; padding-inline: 0 4px; }
+
+/* tabella dei pannelli */
+.tabella-wrap { margin-top: 40px; overflow-x: auto; border-radius: 24px; background: var(--carta); box-shadow: 0 6px 18px var(--ombra); }
+.tabella { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tabella th, .tabella td { padding: 12px 20px; text-align: left; }
+.tabella thead th { font-size: 13px; letter-spacing: .12em; color: var(--salvia); border-bottom: 1.5px solid var(--filetto); }
+.tabella tbody tr + tr td, .tabella tbody tr + tr th { border-top: 1px dashed var(--filetto); }
+.tabella tbody th { font-weight: 700; }
+.tabella td { color: var(--inchiostro-tenue); }
+.tabella .si { color: var(--salvia); font-weight: 700; text-align: center; }
+.tabella .no { color: var(--bordo); text-align: center; }
+.tabella thead th:nth-child(n+3) { text-align: center; }
+@media (max-width: 560px) { .tabella { font-size: 14px; } .tabella th, .tabella td { padding: 10px 10px; } }
+
+/* ---------- chiusura, piede ---------- */
+.chiusura { text-align: center; }
+.chiusura .titolo-sezione, .chiusura .intro { margin-inline: auto; }
+.chiusura .azioni { justify-content: center; }
+.chiusura .firma { margin: 40px auto 0; font-size: clamp(54px, 7vw, 84px); }
+.chiusura .diretto { margin-top: 8px; font-size: 17px; color: var(--inchiostro-tenue); }
+.chiusura .diretto a { font-weight: 700; }
+footer { border-top: 1px solid var(--filetto); padding: 32px 0 calc(32px + env(safe-area-inset-bottom)); font-size: 15px; color: var(--inchiostro-tenue); }
+footer .contenitore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

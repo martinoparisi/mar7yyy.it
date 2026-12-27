@@ -51,9 +51,9 @@ export default function ProgettoSezione({
   const [rw, rh] = dietro.ratio.split("/").map((n) => parseFloat(n));
   const dietroVerticale = rw / rh < 1;
   const opacitaDietro = Math.max(0, (t - 0.3) / 0.7);
-  const dominio = progetto.href
-    ? new URL(progetto.href).hostname.replace(/^www\./, "")
-    : "";
+  const dominio =
+    progetto.sito ??
+    (progetto.href ? new URL(progetto.href).hostname.replace(/^www\./, "") : "");
 
   return (
     <div
@@ -166,8 +166,9 @@ export default function ProgettoSezione({
               ) : progetto.href && (
                 <a
                   href={progetto.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(progetto.href.startsWith("/")
+                    ? {}
+                    : { target: "_blank", rel: "noopener noreferrer" })}
                   className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-void transition-transform duration-500 ease-[var(--ease-out-expo)] hover:scale-[1.04]"
                   style={{ background: accento }}
                 >

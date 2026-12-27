@@ -17,7 +17,7 @@ const urlPulite: Plugin = {
   },
 };
 
-const pagine = ["identity"];
+const pagine = ["identity", "nutriquore"];
 
 function riscrivi(
   req: { url?: string },
@@ -40,6 +40,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         identity: "identity.html",
+        nutriquore: "nutriquore.html",
       },
     },
   },

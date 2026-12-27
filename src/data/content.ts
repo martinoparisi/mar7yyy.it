@@ -58,6 +58,8 @@ export type Progetto = {
   statoInEvidenza?: boolean;
   href?: string;
   hrefLabel?: string;
+  /** Dominio nella barra della Finestra quando href non è il sito del progetto. */
+  sito?: string;
   /** Sito giù: il bottone resta visibile ma non è un link. */
   offline?: boolean;
   repo?: string;
@@ -225,8 +227,9 @@ export const progetti: Progetto[] = [
     anno: "2026",
     stato: "In vendita",
     statoInEvidenza: true,
-    href: "https://www.nutriquore.it",
-    hrefLabel: "Apri NutriQuore",
+    href: "/nutriquore",
+    hrefLabel: "Scopri il progetto",
+    sito: "nutriquore.it",
     contatto: `${links[0].href}?subject=NutriQuore`,
     contattoLabel: "Contattami",
     accento: "ciano",
